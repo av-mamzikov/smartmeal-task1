@@ -1,6 +1,4 @@
 ﻿namespace SmartMeal.HttpClient;
 
-public class Class1
-{
-
-}
+// Marker type to simplify assembly scanning.
+internal static class AssemblyMarker;

@@ -1,6 +1,3 @@
 ﻿namespace SmartMeal.GrpcClient;
 
-public class Class1
-{
-
-}
+internal static class AssemblyMarker;
