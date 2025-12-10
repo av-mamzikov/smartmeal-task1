@@ -1,0 +1,33 @@
+## Build outputs
+bin/
+obj/
+out/
+TestResults/
+
+## Visual Studio & Rider
+.vs/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.csproj.user
+*.rsuser
+
+## Package caches
+packages/
+.nuget/
+
+## Logs & locks
+*.log
+*.tlog
+*.lock.json
+
+## Coverage & reports
+coverage/
+*.coverage
+*.coveragexml
+
+## OS junk
+.DS_Store
+Thumbs.db
