@@ -14,7 +14,7 @@ using SmartMeal.HttpClient.Transport;
 
 namespace SmartMeal.HttpClient.Services;
 
-internal sealed class SmartMealHttpClientService : IMenuOrderingClient
+public sealed class SmartMealHttpClientService : IMenuOrderingClient
 {
     private static readonly MediaTypeHeaderValue JsonMediaType = new(MediaTypeNames.Application.Json);
 
