@@ -6,7 +6,7 @@ namespace SmartMeal.FunctionalTests.Infrastructure;
 
 internal sealed class FakeSmartMealApiHandler : HttpMessageHandler
 {
-  private static readonly JsonSerializerOptions SerializerOptions = new()
+  private static readonly JsonSerializerOptions _serializerOptions = new()
   {
     PropertyNamingPolicy = null,
     WriteIndented = false
@@ -60,7 +60,7 @@ internal sealed class FakeSmartMealApiHandler : HttpMessageHandler
 
   private static HttpResponseMessage CreateHttpResponse(FakeSmartMealResponse payload)
   {
-    var json = JsonSerializer.Serialize(payload, SerializerOptions);
+    var json = JsonSerializer.Serialize(payload, _serializerOptions);
     return new(HttpStatusCode.OK)
     {
       Content = new StringContent(json, Encoding.UTF8, "application/json")

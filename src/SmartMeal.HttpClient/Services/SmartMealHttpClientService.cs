@@ -18,7 +18,7 @@ public sealed class SmartMealHttpClientService(
   IOptions<SmartMealHttpClientOptions> options)
   : IMenuOrderingClient
 {
-  private static readonly MediaTypeHeaderValue JsonMediaType = new(MediaTypeNames.Application.Json);
+  private static readonly MediaTypeHeaderValue _jsonMediaType = new(MediaTypeNames.Application.Json);
 
   private readonly System.Net.Http.HttpClient _httpClient =
     httpClient ?? throw new ArgumentNullException(nameof(httpClient));
@@ -87,7 +87,7 @@ public sealed class SmartMealHttpClientService(
       "Basic",
       Convert.ToBase64String(Encoding.UTF8.GetBytes($"{_options.Username}:{_options.Password}")));
 
-    request.Content.Headers.ContentType = JsonMediaType;
+    request.Content.Headers.ContentType = _jsonMediaType;
 
     using var response = await _httpClient.SendAsync(request, cancellationToken);
     response.EnsureSuccessStatusCode();
