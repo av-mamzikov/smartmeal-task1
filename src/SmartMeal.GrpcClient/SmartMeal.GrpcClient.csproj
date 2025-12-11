@@ -7,10 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\SmartMeal.Domain\SmartMeal.Domain.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="Google.Protobuf" Version="3.25.3" />
     <PackageReference Include="Grpc.Net.Client" Version="2.64.0" />
     <PackageReference Include="Grpc.Net.ClientFactory" Version="2.64.0" />
@@ -25,6 +21,10 @@
 
   <ItemGroup>
     <Protobuf Include="Protos\sms_test.proto" GrpcServices="Client" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SmartMeal.Domain\SmartMeal.Domain.csproj"/>
   </ItemGroup>
 
 </Project>

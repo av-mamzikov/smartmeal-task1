@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\SmartMeal.Domain\SmartMeal.Domain.csproj" />
+    <ProjectReference Include="..\SmartMeal.GrpcClient\SmartMeal.GrpcClient.csproj"/>
     <ProjectReference Include="..\SmartMeal.HttpClient\SmartMeal.HttpClient.csproj" />
   </ItemGroup>
 

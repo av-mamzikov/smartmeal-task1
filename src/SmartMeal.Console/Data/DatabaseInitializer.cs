@@ -3,23 +3,15 @@ using Microsoft.Extensions.Logging;
 
 namespace SmartMeal.Console.Data;
 
-internal sealed class DatabaseInitializer : IDatabaseInitializer
+internal sealed class DatabaseInitializer(SmartMealDbContext dbContext, ILogger<DatabaseInitializer> logger)
+  : IDatabaseInitializer
 {
-    private readonly SmartMealDbContext _dbContext;
-    private readonly ILogger<DatabaseInitializer> _logger;
+  public async Task InitializeAsync(CancellationToken cancellationToken = default)
+  {
+    logger.LogInformation("Ensuring database is up-to-date...");
 
-    public DatabaseInitializer(SmartMealDbContext dbContext, ILogger<DatabaseInitializer> logger)
-    {
-        _dbContext = dbContext;
-        _logger = logger;
-    }
+    await dbContext.Database.MigrateAsync(cancellationToken);
 
-    public async Task InitializeAsync(CancellationToken cancellationToken = default)
-    {
-        _logger.LogInformation("Ensuring database is up-to-date...");
-
-        await _dbContext.Database.MigrateAsync(cancellationToken);
-
-        _logger.LogInformation("Database schema is ready.");
-    }
+    logger.LogInformation("Database schema is ready.");
+  }
 }
